@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>A friend sent you a chess opening challenge</title>
+    <!-- One page per link would need a server; this one reads the challenge
+         from the URL instead. Not worth indexing: every URL is a variant. -->
+    <meta name="robots" content="noindex" />
+    <meta name="description" content="A friend sent you a chess opening challenge. Take the challenge in Chess Coach: Openings." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="A friend sent you a chess opening challenge" />
+    <meta property="og:description" content="Take the challenge in Chess Coach: Openings." />
+    <meta property="og:image" content="https://driftsparklabs.github.io/chess-openings/img/icon.png" />
+    <link rel="icon" type="image/png" href="../chess-openings/img/favicon.png" />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #1a1410;
+        --text: #f3eadf;
+        --muted: #b9a993;
+        --accent: #d9a86c;
+        --accent-text: #1a1410;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; }
+      body {
+        min-height: 100vh;
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        line-height: 1.5;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      main {
+        width: 100%;
+        max-width: 420px;
+        padding: 40px 20px;
+        text-align: center;
+      }
+      .icon {
+        width: 96px;
+        height: 96px;
+        border-radius: 22px;
+        display: block;
+        margin: 0 auto 24px;
+      }
+      h1 {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 1.9rem;
+        line-height: 1.2;
+        margin: 0 0 12px;
+      }
+      .time {
+        display: inline-block;
+        margin: 4px 0 20px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        background: rgba(217, 168, 108, 0.16);
+        color: var(--accent);
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+      }
+      .time[hidden] { display: none; }
+      .play {
+        display: block;
+        width: 100%;
+        padding: 16px 20px;
+        border-radius: 14px;
+        background: var(--accent);
+        color: var(--accent-text);
+        font-size: 1.15rem;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      .play:active { transform: scale(0.98); }
+      .how { color: var(--muted); font-size: 0.95rem; margin: 16px 0 0; }
+      .other { color: var(--muted); font-size: 0.9rem; margin-top: 28px; }
+      .other a { color: var(--muted); }
+      .other[hidden] { display: none; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <img class="icon" src="../chess-openings/img/icon.png" alt="" width="96" height="96" />
+      <h1 id="title">A friend sent you a chess opening challenge</h1>
+      <div class="time" id="time" hidden></div>
+      <a class="play" id="play" href="https://play.google.com/store/apps/details?id=com.driftspark.labs.chesscoach">Take the challenge</a>
+      <p class="how" id="how">Opens in Chess Coach: Openings. Don't have it yet? Google Play opens, and the challenge is waiting when you start the app. Free, and it works offline.</p>
+      <p class="other" id="other" hidden>Chess Coach: Openings is an Android app. Open this link on an Android phone to take the challenge.</p>
+    </main>
+    <script>
+      // Keep in step with lib/features/share/challenge.dart in the
+      // ChessOpenings repo: an exercise round (k, q, r) or a finished line
+      // (m, s, a), the same validation. The friend reads this, not the
+      // sender, so it follows the browser's language: the app's 27, with
+      // Traditional Chinese for zh-TW/HK/MO and zh-Hant. "To beat" is the
+      // app's own word for it (challengeToBeat).
+      var STRINGS = {
+        "en": {
+          "title": "A friend sent you a chess opening challenge",
+          "score": "To beat: {s}",
+          "play": "Take the challenge",
+          "how": "Opens in Chess Coach: Openings. Don't have it yet? Google Play opens, and the challenge is waiting when you start the app. Free, and it works offline.",
+          "other": "Chess Coach: Openings is an Android app. Open this link on an Android phone to take the challenge."
+        },
+        "nl": {
+          "title": "Een vriend daagt je uit met een schaakopening",
+          "score": "Te verslaan: {s}",
+          "play": "Ga de uitdaging aan",
+          "how": "Opent in Chess Coach: Openings. Heb je de app nog niet? Dan opent Google Play, en de uitdaging staat klaar zodra je de app start. Gratis, en werkt offline.",
+          "other": "Chess Coach: Openings is een Android-app. Open deze link op een Android-telefoon om de uitdaging aan te gaan."
+        },
+        "de": {
+          "title": "Jemand fordert dich bei Schacheröffnungen heraus",
+          "score": "Zu schlagen: {s}",
+          "play": "Herausforderung annehmen",
+          "how": "Öffnet sich in Chess Coach: Openings. Noch nicht installiert? Dann öffnet sich Google Play, und die Herausforderung wartet, sobald du die App startest. Kostenlos und offline nutzbar.",
+          "other": "Chess Coach: Openings ist eine Android-App. Öffne diesen Link auf einem Android-Handy, um die Herausforderung anzunehmen."
+        },
+        "es": {
+          "title": "Un amigo te reta con las aperturas de ajedrez",
+          "score": "A superar: {s}",
+          "play": "Aceptar el reto",
+          "how": "Se abre en Chess Coach: Openings. ¿Aún no la tienes? Se abrirá Google Play y el reto te estará esperando al abrir la app. Gratis y funciona sin conexión.",
+          "other": "Chess Coach: Openings es una app para Android. Abre este enlace en un móvil Android para aceptar el reto."
+        },
+        "fr": {
+          "title": "Un ami te défie sur les ouvertures d'échecs",
+          "score": "À battre : {s}",
+          "play": "Relever le défi",
+          "how": "S'ouvre dans Chess Coach: Openings. Pas encore installée ? Google Play s'ouvre, et le défi t'attend au lancement de l'appli. Gratuite, et elle fonctionne hors ligne.",
+          "other": "Chess Coach: Openings est une appli Android. Ouvre ce lien sur un téléphone Android pour relever le défi."
+        },
+        "pt": {
+          "title": "Um amigo te desafiou nas aberturas de xadrez",
+          "score": "A superar: {s}",
+          "play": "Aceitar o desafio",
+          "how": "Abre no Chess Coach: Openings. Ainda não tem? O Google Play abre, e o desafio estará esperando quando você abrir o app. Grátis e funciona offline.",
+          "other": "Chess Coach: Openings é um app para Android. Abra este link em um celular Android para aceitar o desafio."
+        },
+        "ru": {
+          "title": "Друг бросил тебе вызов в шахматных дебютах",
+          "score": "Цель: {s}",
+          "play": "Принять вызов",
+          "how": "Откроется в Chess Coach: Openings. Ещё не установлено? Откроется Google Play, а вызов будет ждать при первом запуске. Бесплатно и работает без интернета.",
+          "other": "Chess Coach: Openings — приложение для Android. Открой эту ссылку на Android-телефоне, чтобы принять вызов."
+        },
+        "tr": {
+          "title": "Bir arkadaşın sana satranç açılışlarında meydan okudu",
+          "score": "Hedef: {s}",
+          "play": "Meydan okumayı kabul et",
+          "how": "Chess Coach: Openings uygulamasında açılır. Henüz yüklü değil mi? Google Play açılır ve uygulamayı başlattığında meydan okuma seni bekler. Ücretsiz ve çevrimdışı çalışır.",
+          "other": "Chess Coach: Openings bir Android uygulamasıdır. Meydan okumayı kabul etmek için bu bağlantıyı bir Android telefonda aç."
+        },
+        "vi": {
+          "title": "Một người bạn thách đấu bạn về khai cuộc cờ vua",
+          "score": "Mục tiêu: {s}",
+          "play": "Nhận thử thách",
+          "how": "Mở trong Chess Coach: Openings. Chưa có ứng dụng? Google Play sẽ mở ra, và thử thách sẽ chờ sẵn khi bạn mở ứng dụng. Miễn phí và dùng được khi không có mạng.",
+          "other": "Chess Coach: Openings là ứng dụng Android. Hãy mở đường liên kết này trên điện thoại Android để nhận thử thách."
+        },
+        "id": {
+          "title": "Temanmu menantangmu soal pembukaan catur",
+          "score": "Target: {s}",
+          "play": "Terima tantangannya",
+          "how": "Terbuka di Chess Coach: Openings. Belum punya? Google Play akan terbuka, dan tantangannya sudah menunggu saat kamu membuka aplikasi. Gratis dan bisa dipakai offline.",
+          "other": "Chess Coach: Openings adalah aplikasi Android. Buka tautan ini di ponsel Android untuk menerima tantangannya."
+        },
+        "hi": {
+          "title": "एक दोस्त ने आपको शतरंज ओपनिंग की चुनौती दी है",
+          "score": "लक्ष्य: {s}",
+          "play": "चुनौती स्वीकार करें",
+          "how": "Chess Coach: Openings में खुलेगी। ऐप अभी नहीं है? Google Play खुलेगा, और ऐप शुरू करते ही चुनौती आपका इंतज़ार कर रही होगी। मुफ़्त, और ऑफ़लाइन चलता है।",
+          "other": "Chess Coach: Openings एक Android ऐप है। चुनौती स्वीकार करने के लिए यह लिंक किसी Android फ़ोन पर खोलें।"
+        },
+        "fa": {
+          "title": "یک دوست تو را در گشایش‌های شطرنج به چالش کشیده",
+          "score": "هدف: {s}",
+          "play": "چالش را بپذیر",
+          "how": "در Chess Coach: Openings باز می‌شود. هنوز نصبش نکرده‌ای؟ Google Play باز می‌شود و وقتی برنامه را باز کنی، چالش منتظرت است. رایگان است و آفلاین کار می‌کند.",
+          "other": "Chess Coach: Openings یک برنامهٔ اندروید است. برای پذیرفتن چالش، این لینک را روی یک گوشی اندروید باز کن."
+        },
+        "ar": {
+          "title": "تحدّاك صديق في افتتاحيات الشطرنج",
+          "score": "الهدف: {s}",
+          "play": "اقبل التحدي",
+          "how": "يُفتح التحدي في تطبيق Chess Coach: الافتتاحيات. ليس لديك التطبيق بعد؟ سيُفتح Google Play، وسيكون التحدي بانتظارك عند تشغيل التطبيق. التطبيق مجاني ويعمل دون اتصال بالإنترنت.",
+          "other": "تطبيق Chess Coach: الافتتاحيات مخصّص لأجهزة Android. افتح هذا الرابط على هاتف Android لقبول التحدي."
+        },
+        "it": {
+          "title": "Un amico ti sfida sulle aperture degli scacchi",
+          "score": "Da battere: {s}",
+          "play": "Accetta la sfida",
+          "how": "Si apre in Chess Coach: Openings. Non ce l'hai ancora? Si aprirà Google Play e la sfida ti aspetterà al primo avvio dell'app. È gratis e funziona offline.",
+          "other": "Chess Coach: Openings è un'app per Android. Apri questo link su un telefono Android per accettare la sfida."
+        },
+        "pl": {
+          "title": "Znajomy rzuca ci wyzwanie w debiutach szachowych",
+          "score": "Do pobicia: {s}",
+          "play": "Podejmij wyzwanie",
+          "how": "Wyzwanie otworzy się w Chess Coach: Openings. Nie masz jeszcze aplikacji? Przejdziesz do Google Play, a wyzwanie zaczeka na ciebie, gdy ją uruchomisz. Za darmo i działa offline.",
+          "other": "Chess Coach: Openings to aplikacja na Androida. Otwórz ten link na telefonie z Androidem, aby podjąć wyzwanie."
+        },
+        "uk": {
+          "title": "Друг кидає тобі виклик у шахових дебютах",
+          "score": "Ціль: {s}",
+          "play": "Прийняти виклик",
+          "how": "Відкриється в Chess Coach: Openings. Ще не маєш застосунку? Тоді відкриється Google Play, а виклик чекатиме на тебе, щойно запустиш застосунок. Він безкоштовний і працює офлайн.",
+          "other": "Chess Coach: Openings — це застосунок для Android. Відкрий це посилання на Android-телефоні, щоб прийняти виклик."
+        },
+        "cs": {
+          "title": "Kamarád tě vyzývá v šachových zahájeních",
+          "score": "K překonání: {s}",
+          "play": "Přijmout výzvu",
+          "how": "Výzva se otevře v aplikaci Chess Coach: Openings. Ještě ji nemáš? Otevře se Google Play a výzva na tebe počká, až aplikaci spustíš. Aplikace je zdarma a funguje offline.",
+          "other": "Chess Coach: Openings je aplikace pro Android. Otevři tento odkaz v telefonu s Androidem a přijmi výzvu."
+        },
+        "ro": {
+          "title": "Un prieten te provoacă la deschideri de șah",
+          "score": "De bătut: {s}",
+          "play": "Acceptă provocarea",
+          "how": "Se deschide în Chess Coach: Openings. Nu ai încă aplicația? Se deschide Google Play, iar provocarea te așteaptă când pornești aplicația. E gratuită și funcționează offline.",
+          "other": "Chess Coach: Openings este o aplicație pentru Android. Deschide acest link pe un telefon Android ca să accepți provocarea."
+        },
+        "hu": {
+          "title": "Egy barátod kihívott sakkmegnyitásokból",
+          "score": "Cél: {s}",
+          "play": "Elfogadom a kihívást",
+          "how": "A Chess Coach: Openings alkalmazásban nyílik meg. Még nincs meg? Megnyílik a Google Play, és a kihívás vár rád, amikor elindítod az alkalmazást. Ingyenes, és offline is működik.",
+          "other": "A Chess Coach: Openings Android-alkalmazás. Nyisd meg ezt a linket egy androidos telefonon a kihívás elfogadásához."
+        },
+        "ja": {
+          "title": "友だちからチェスのオープニングの挑戦が届きました",
+          "score": "目標：{s}",
+          "play": "挑戦を受ける",
+          "how": "Chess Coach: Openings で開きます。まだ入っていない場合は Google Play が開き、アプリを起動すると挑戦が待っています。無料で、オフラインでも使えます。",
+          "other": "Chess Coach: Openings は Android アプリです。挑戦を受けるには、このリンクを Android スマートフォンで開いてください。"
+        },
+        "ko": {
+          "title": "친구가 체스 오프닝 도전장을 보냈어요",
+          "score": "목표: {s}",
+          "play": "도전 받기",
+          "how": "Chess Coach: 오프닝 앱에서 열려요. 아직 앱이 없다면 Google Play가 열리고, 설치 후 앱을 실행하면 도전이 기다리고 있어요. 무료이고 오프라인에서도 작동해요.",
+          "other": "Chess Coach: 오프닝은 Android 앱이에요. 도전을 받으려면 이 링크를 Android 휴대폰에서 열어 주세요."
+        },
+        "ta": {
+          "title": "ஒரு நண்பர் உங்களுக்குச் சதுரங்கத் தொடக்கச் சவால் விடுத்துள்ளார்",
+          "score": "இலக்கு: {s}",
+          "play": "சவாலை ஏற்கவும்",
+          "how": "Chess Coach: Openings இல் திறக்கும். இன்னும் ஆப் இல்லையா? Google Play திறக்கும், ஆப்பைத் தொடங்கியதும் சவால் காத்திருக்கும். இலவசம், ஆஃப்லைனிலும் வேலை செய்யும்.",
+          "other": "Chess Coach: Openings ஒரு Android ஆப். சவாலை ஏற்க இந்த இணைப்பை Android தொலைபேசியில் திறக்கவும்."
+        },
+        "da": {
+          "title": "En ven udfordrer dig i skakåbninger",
+          "score": "Mål: {s}",
+          "play": "Tag udfordringen",
+          "how": "Åbner i Chess Coach: Openings. Har du ikke appen endnu? Så åbner Google Play, og udfordringen venter på dig, når du starter appen. Gratis og virker offline.",
+          "other": "Chess Coach: Openings er en Android-app. Åbn linket på en Android-telefon for at tage udfordringen."
+        },
+        "nb": {
+          "title": "En venn utfordrer deg i sjakkåpninger",
+          "score": "Mål: {s}",
+          "play": "Ta utfordringen",
+          "how": "Åpnes i Chess Coach: Openings. Har du ikke appen ennå? Da åpnes Google Play, og utfordringen venter på deg når du starter appen. Gratis, og virker offline.",
+          "other": "Chess Coach: Openings er en Android-app. Åpne lenken på en Android-telefon for å ta utfordringen."
+        },
+        "sv": {
+          "title": "En vän utmanar dig i schacköppningar",
+          "score": "Att slå: {s}",
+          "play": "Anta utmaningen",
+          "how": "Öppnas i Chess Coach: Openings. Har du inte appen än? Då öppnas Google Play, och utmaningen väntar på dig när du startar appen. Gratis och fungerar offline.",
+          "other": "Chess Coach: Openings är en Android-app. Öppna länken på en Android-telefon för att anta utmaningen."
+        },
+        "zh": {
+          "title": "好友向你发起了国际象棋开局挑战",
+          "score": "目标：{s}",
+          "play": "接受挑战",
+          "how": "将在 Chess Coach: Openings 中打开。还没有安装？会打开 Google Play，安装后启动应用，挑战就在等你。免费，离线也能用。",
+          "other": "Chess Coach: Openings 是 Android 应用。请在 Android 手机上打开此链接来接受挑战。"
+        },
+        "zh-Hant": {
+          "title": "好友向你發起了西洋棋開局挑戰",
+          "score": "目標：{s}",
+          "play": "接受挑戰",
+          "how": "將在 Chess Coach: Openings 中開啟。還沒有安裝？會開啟 Google Play，安裝後啟動應用程式，挑戰就在等你。免費，離線也能用。",
+          "other": "Chess Coach: Openings 是 Android 應用程式。請在 Android 手機上開啟此連結來接受挑戰。"
+        }
+      };
+      var KINDS = ["next-move", "name-opening", "why-move", "punish"];
+      function pickLanguage() {
+        var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
+        for (var i = 0; i < langs.length; i++) {
+          var tag = String(langs[i]).toLowerCase();
+          if (tag.indexOf("zh") === 0) {
+            return /hant|-tw|-hk|-mo/.test(tag) ? "zh-Hant" : "zh";
+          }
+          var base = tag.split("-")[0];
+          if (base === "no" || base === "nn") base = "nb";
+          if (STRINGS[base]) return base;
+        }
+        return "en";
+      }
+      (function () {
+        var PACKAGE = "com.driftspark.labs.chesscoach";
+        var lang = pickLanguage();
+        var L = STRINGS[lang];
+        document.documentElement.lang = lang;
+        if (lang === "fa" || lang === "ar") document.documentElement.dir = "rtl";
+        document.title = L.title;
+        document.getElementById("title").textContent = L.title;
+        document.getElementById("play").textContent = L.play;
+        document.getElementById("how").textContent = L.how;
+        document.getElementById("other").textContent = L.other;
+
+        var params = new URLSearchParams(location.search);
+        var query = "", score = "";
+        // An exercise round: its kind, its questions, the sender's score.
+        var k = params.get("k") || "", q = params.get("q") || "";
+        var r = parseInt(params.get("r") || "", 10);
+        var tokens = q.split(".");
+        if (KINDS.indexOf(k) >= 0 && /^[A-Za-z0-9_-]{1,16}(\.[A-Za-z0-9_-]{1,16}){0,19}$/.test(q) &&
+            r >= 0 && r <= tokens.length) {
+          query = "k=" + k + "&q=" + q + "&r=" + r;
+          score = r + "/" + tokens.length;
+        }
+        // A finished line: where it ended, the side, the accuracy.
+        var m = params.get("m") || "", s = params.get("s") || "";
+        var a = parseInt(params.get("a") || "", 10);
+        if (!query && /^[A-Za-z0-9_-]{5}$/.test(m) && (s === "w" || s === "b") && a >= 0 && a <= 100) {
+          query = "m=" + m + "&s=" + s + "&a=" + a;
+          score = a + "%";
+        }
+
+        if (score) {
+          var time = document.getElementById("time");
+          // Isolated left-to-right, so 8/10 stays 8/10 in Arabic and Persian.
+          time.textContent = L.score.replace("{s}", "\u2066" + score + "\u2069");
+          time.hidden = false;
+        }
+
+        // Play hands the referrer to the app on its first launch, which is how
+        // a fresh install opens straight on this challenge.
+        var store = "https://play.google.com/store/apps/details?id=" + PACKAGE +
+          (query ? "&referrer=" + encodeURIComponent(query) : "");
+
+        var play = document.getElementById("play");
+        if (!/Android/i.test(navigator.userAgent)) {
+          play.href = store;
+          document.getElementById("other").hidden = false;
+          return;
+        }
+        // Chrome's intent:// form: opens the app when it is installed, and
+        // otherwise goes to browser_fallback_url, the store page with the
+        // referrer. The app's own scheme rather than https, so it does not
+        // depend on App Links verification: this page is only ever seen when
+        // that verification did not take the link straight to the app.
+        play.href = "intent://open/o" + (query ? "?" + query : "") +
+          "#Intent;scheme=chesscoach;package=" + PACKAGE +
+          ";S.browser_fallback_url=" + encodeURIComponent(store) + ";end";
+      })();
+    </script>
+  </body>
+</html>
