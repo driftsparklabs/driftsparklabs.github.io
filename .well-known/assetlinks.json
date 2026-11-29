@@ -35,6 +35,7 @@
       "namespace": "android_app",
       "package_name": "com.driftspark.labs.chesscoach",
       "sha256_cert_fingerprints": [
+        "BD:54:88:3F:20:6F:D7:E3:97:86:34:D2:56:F5:51:7E:32:FA:71:7C:9B:94:BB:B2:F0:A8:AB:47:C5:34:54:51",
         "58:83:2E:1C:55:8D:22:61:22:BE:DC:1D:E8:5C:C5:AD:FA:66:27:B1:9C:59:D6:F6:F4:D0:E9:76:A4:EB:73:A3",
         "93:0E:D3:7D:F7:45:36:87:69:AF:1F:83:E6:37:9B:60:33:5D:31:F7:14:E5:70:CC:56:61:31:DC:98:A7:7C:FA"
       ]
