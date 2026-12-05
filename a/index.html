@@ -156,9 +156,13 @@
         }
 
         // Play hands the referrer to the app on its first launch, which is how
-        // a fresh install opens straight on this puzzle.
+        // a fresh install opens straight on this puzzle. The utm keys put these
+        // installs under "challenge" in Play Console's acquisition reports and
+        // Firebase's install source; the app reads only p, t and s.
+        var referrer = (query ? query + "&" : "") +
+          "utm_source=challenge&utm_medium=share&utm_campaign=arrowwords_challenge";
         var store = "https://play.google.com/store/apps/details?id=" + PACKAGE +
-          (query ? "&referrer=" + encodeURIComponent(query) : "");
+          "&referrer=" + encodeURIComponent(referrer);
 
         var play = document.getElementById("play");
         if (!/Android/i.test(navigator.userAgent)) {
