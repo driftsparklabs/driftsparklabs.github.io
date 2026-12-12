@@ -327,9 +327,17 @@
         }
 
         // Play hands the referrer to the app on its first launch, which is how
-        // a fresh install opens straight on this puzzle.
+        // a fresh install opens straight on this puzzle. The utm keys say in
+        // Play Console's acquisition reports where the install came from: a
+        // link in a video description carries s=yt, s=ig or s=tt, a friend's
+        // challenge carries none. The app reads only p and t.
+        var SOURCES = { yt: "youtube", ig: "instagram", tt: "tiktok" };
+        var source = SOURCES[params.get("s") || ""];
+        var referrer = (query ? query + "&" : "") + (source
+          ? "utm_source=" + source + "&utm_medium=video&utm_campaign=description"
+          : "utm_source=challenge&utm_medium=share&utm_campaign=puzzles_challenge");
         var store = "https://play.google.com/store/apps/details?id=" + PACKAGE +
-          (query ? "&referrer=" + encodeURIComponent(query) : "");
+          "&referrer=" + encodeURIComponent(referrer);
 
         var play = document.getElementById("play");
         var android = /Android/i.test(navigator.userAgent);
