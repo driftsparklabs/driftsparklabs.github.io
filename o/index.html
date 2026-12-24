@@ -95,7 +95,7 @@
       // Keep in step with lib/features/share/challenge.dart in the
       // ChessOpenings repo: an exercise round (k, q, r) or a finished line
       // (m, s, a), the same validation. The friend reads this, not the
-      // sender, so it follows the browser's language: the app's 27, with
+      // sender, so it follows the browser's language: the app's own, with
       // Traditional Chinese for zh-TW/HK/MO and zh-Hant. "To beat" is the
       // app's own word for it (challengeToBeat).
       var STRINGS = {
@@ -274,6 +274,13 @@
           "how": "Öppnas i Chess Coach: Openings. Har du inte appen än? Då öppnas Google Play, och utmaningen väntar på dig när du startar appen. Gratis och fungerar offline.",
           "other": "Chess Coach: Openings är en Android-app. Öppna länken på en Android-telefon för att anta utmaningen."
         },
+        "bg": {
+          "title": "Приятел ти изпрати предизвикателство с шахматен дебют",
+          "score": "Цел: {s}",
+          "play": "Приеми предизвикателството",
+          "how": "Отваря се в Chess Coach: Openings. Още нямаш приложението? Отваря се Google Play, а предизвикателството те чака, когато го стартираш. Безплатно е и работи офлайн.",
+          "other": "Chess Coach: Openings е приложение за Android. Отвори тази връзка на телефон с Android, за да приемеш предизвикателството."
+        },
         "zh": {
           "title": "好友向你发起了国际象棋开局挑战",
           "score": "目标：{s}",
@@ -297,6 +304,7 @@
           if (tag.indexOf("zh") === 0) {
             return /hant|-tw|-hk|-mo/.test(tag) ? "zh-Hant" : "zh";
           }
+          if (/^pt-(?!br)/.test(tag) && STRINGS["pt-PT"]) return "pt-PT";
           var base = tag.split("-")[0];
           if (base === "no" || base === "nn") base = "nb";
           if (STRINGS[base]) return base;
