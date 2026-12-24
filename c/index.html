@@ -95,8 +95,9 @@
       // Keep in step with lib/core/challenge/challenge.dart: the same p/t
       // parameters, the same validation, the same m:ss format.
       // The friend reads this, not the sender, so it follows the browser's
-      // language. Same 27 languages as the app; Traditional Chinese for
-      // zh-TW/HK/MO and zh-Hant, Simplified for the rest of zh.
+      // language. Same 30 languages as the app; Traditional Chinese for
+      // zh-TW/HK/MO and zh-Hant, Simplified for the rest of zh; plain pt is
+      // Brazilian, every other country's pt European Portuguese.
       var STRINGS = {
         "en": {
           "title": "A friend challenged you to a chess puzzle",
@@ -273,6 +274,34 @@
           "how": "Öppnas i Chess Coach: Puzzles. Har du inte appen än? Då öppnas Google Play, och pusslet väntar på dig när du startar appen. Gratis och fungerar offline.",
           "other": "Chess Coach: Puzzles är en Android-app. Öppna länken på en Android-telefon för att lösa pusslet."
         },
+        "fi": {
+          "title": "Ystävä haastaa sinut ratkaisemaan shakkitehtävän",
+          "time": "Alitettava aika: {t}",
+          "play": "Ratkaise tehtävä",
+          "how": "Avautuu Chess Coach: Puzzles -sovelluksessa. Eikö sinulla ole sitä vielä? Google Play avautuu, ja tehtävä odottaa, kun käynnistät sovelluksen. Ilmainen, ja toimii myös offline.",
+          "other": "Chess Coach: Puzzles on Android-sovellus. Ratkaise tehtävä avaamalla tämä linkki Android-puhelimessa."
+        },
+        "bg": {
+          "title": "Приятел те предизвиква с шахматна задача",
+          "time": "Време за подобряване: {t}",
+          "play": "Реши задачата",
+          "how": "Отваря се в Chess Coach: Puzzles. Още нямаш приложението? Ще се отвори Google Play, а задачата ще те чака, когато стартираш приложението. Безплатно е и работи офлайн.",
+          "other": "Chess Coach: Puzzles е приложение за Android. Отвори тази връзка на телефон с Android, за да решиш задачата."
+        },
+        "sk": {
+          "title": "Kamarát ťa vyzýva na šachovú úlohu",
+          "time": "Čas na prekonanie: {t}",
+          "play": "Vyriešiť úlohu",
+          "how": "Úloha sa otvorí v aplikácii Chess Coach: Puzzles. Ešte ju nemáš? Otvorí sa Google Play a úloha na teba počká, kým aplikáciu spustíš. Aplikácia je zadarmo a funguje offline.",
+          "other": "Chess Coach: Puzzles je aplikácia pre Android. Otvor tento odkaz v telefóne s Androidom a vyrieš úlohu."
+        },
+        "pt-PT": {
+          "title": "Um amigo desafiou-te com um exercício de xadrez",
+          "time": "Tempo a bater: {t}",
+          "play": "Resolver o exercício",
+          "how": "Abre no Chess Coach: Puzzles. Ainda não tens a app? Abre-se o Google Play, e o exercício fica à tua espera quando iniciares a app. É grátis e funciona offline.",
+          "other": "O Chess Coach: Puzzles é uma app para Android. Abre esta ligação num telemóvel Android para resolveres o exercício."
+        },
         "zh": {
           "title": "好友向你发起了一道国际象棋习题挑战",
           "time": "目标用时：{t}",
@@ -295,6 +324,7 @@
           if (tag.indexOf("zh") === 0) {
             return /hant|-tw|-hk|-mo/.test(tag) ? "zh-Hant" : "zh";
           }
+          if (/^pt-(?!br)/.test(tag)) return "pt-PT";
           var base = tag.split("-")[0];
           if (base === "no" || base === "nn") base = "nb";
           if (STRINGS[base]) return base;
