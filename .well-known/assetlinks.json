@@ -40,5 +40,19 @@
         "93:0E:D3:7D:F7:45:36:87:69:AF:1F:83:E6:37:9B:60:33:5D:31:F7:14:E5:70:CC:56:61:31:DC:98:A7:7C:FA"
       ]
     }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.driftspark.labs.jetinvaders",
+      "sha256_cert_fingerprints": [
+        "93:D9:E2:F7:DD:4F:81:C4:CE:04:5D:DC:C1:F0:4A:4A:D0:B8:1B:82:AA:EA:93:0D:26:5E:3E:FD:8D:9B:B1:52",
+        "B7:4E:92:A9:86:49:7C:2B:88:B4:DF:6D:42:97:B5:A9:B5:93:F5:5C:33:6A:37:64:C9:06:22:25:FF:65:DF:11",
+        "93:0E:D3:7D:F7:45:36:87:69:AF:1F:83:E6:37:9B:60:33:5D:31:F7:14:E5:70:CC:56:61:31:DC:98:A7:7C:FA"
+      ]
+    }
   }
 ]

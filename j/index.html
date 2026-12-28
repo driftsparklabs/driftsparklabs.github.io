@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Jet Invaders challenge</title>
+    <!-- One page per link would need a server; this one reads ?w=, ?s=, ?g= and
+         ?p= from the URL instead. Not worth indexing: every URL is a variant. -->
+    <meta name="robots" content="noindex" />
+    <meta name="description" content="A friend challenges you in Jet Invaders. Fly the same waves and beat their score." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Jet Invaders challenge" />
+    <meta property="og:description" content="Fly the same waves and beat the score." />
+    <meta property="og:image" content="https://driftsparklabs.github.io/j/cover.jpg" />
+    <link rel="icon" href="icon.png" />
+    <style>
+      @font-face { font-family: "Chakra Petch"; font-weight: 700; src: url("font.woff2") format("woff2"); font-display: swap; }
+      :root {
+        color-scheme: dark;
+        --bg: #050a12;
+        --panel: #0d1520;
+        --line: #2f5b7a;
+        --text: #edfaff;
+        --muted: #8fa9c0;
+        --blue: #99d9ff;
+        --gold: #ffe633;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; }
+      body {
+        min-height: 100vh;
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        line-height: 1.5;
+      }
+      main { width: 100%; max-width: 480px; margin: 0 auto; text-align: center; }
+      .cover { position: relative; }
+      .cover img { display: block; width: 100%; height: auto; aspect-ratio: 1024 / 500; }
+      .cover::after { content: ""; position: absolute; inset: 70% 0 0; background: linear-gradient(transparent, var(--bg)); }
+      .body { padding: 20px 20px 40px; }
+      h1, .score, .facts, .play { font-family: "Chakra Petch", "Segoe UI", Roboto, sans-serif; font-weight: 700; }
+      h1 { font-size: 1.75rem; line-height: 1.2; margin: 0 0 20px; }
+      .run { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin: 0 0 20px; }
+      .run[hidden] { display: none; }
+      .label { color: var(--blue); font-size: 0.95rem; }
+      .score { color: var(--gold); font-size: 3.2rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+      .facts { color: var(--blue); margin-top: 6px; font-size: 1.1rem; }
+      .play {
+        display: block;
+        padding: 16px 20px;
+        border-radius: 12px;
+        background: var(--gold);
+        color: #14120a;
+        font-size: 1.2rem;
+        text-decoration: none;
+      }
+      .play:active { transform: scale(0.98); }
+      .how { color: var(--muted); font-size: 0.95rem; margin: 16px 0 0; }
+      .other { color: var(--text); font-size: 0.95rem; margin: 20px 0 0; }
+      .other[hidden] { display: none; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="cover"><img src="cover.jpg" alt="Jet Invaders" width="1024" height="500" /></div>
+      <div class="body">
+        <h1 id="title">A friend challenges you</h1>
+        <div class="run" id="run" hidden>
+          <div class="label" id="label">Score to beat</div>
+          <div class="score" id="score"></div>
+          <div class="facts" id="facts"></div>
+        </div>
+        <a class="play" id="play" href="https://play.google.com/store/apps/details?id=com.driftspark.labs.jetinvaders">Take the challenge</a>
+        <p class="how" id="how">Opens in Jet Invaders, with the same waves your friend flew. Don't have it yet? Google Play opens, and the challenge is waiting when you start the game. Free, and it works offline.</p>
+        <p class="other" id="other" hidden>Jet Invaders is an Android game. Open this link on an Android phone to take the challenge.</p>
+      </div>
+    </main>
+    <script>
+      // The friend reads this, not the sender, so it follows the browser's
+      // language. The game itself is in English.
+      var STRINGS = {
+        "en": {
+          "title": "A friend challenges you",
+          "score": "Score to beat",
+          "wave": "Wave",
+          "play": "Take the challenge",
+          "how": "Opens in Jet Invaders, with the same waves your friend flew. Don't have it yet? Google Play opens, and the challenge is waiting when you start the game. Free, and it works offline.",
+          "other": "Jet Invaders is an Android game. Open this link on an Android phone to take the challenge."
+        },
+        "nl": {
+          "title": "Een vriend daagt je uit",
+          "score": "Te verslaan",
+          "wave": "Golf",
+          "play": "Neem de uitdaging aan",
+          "how": "Opent in Jet Invaders, met dezelfde golven als je vriend. Heb je het spel nog niet? Dan opent Google Play, en de uitdaging staat klaar zodra je het spel start. Gratis, en het werkt offline.",
+          "other": "Jet Invaders is een Android-spel. Open deze link op een Android-telefoon om de uitdaging aan te nemen."
+        },
+        "de": {
+          "title": "Du wirst herausgefordert",
+          "score": "Zu schlagen",
+          "wave": "Welle",
+          "play": "Herausforderung annehmen",
+          "how": "Öffnet sich in Jet Invaders, mit denselben Wellen wie im Original. Noch nicht installiert? Dann öffnet sich Google Play, und die Herausforderung wartet beim ersten Start. Kostenlos und offline spielbar.",
+          "other": "Jet Invaders ist ein Android-Spiel. Öffne diesen Link auf einem Android-Handy, um die Herausforderung anzunehmen."
+        },
+        "fr": {
+          "title": "On te lance un défi",
+          "score": "Score à battre",
+          "wave": "Vague",
+          "play": "Relever le défi",
+          "how": "S'ouvre dans Jet Invaders, avec les mêmes vagues que ton adversaire. Pas encore installé ? Google Play s'ouvre, et le défi t'attend au premier lancement. Gratuit et jouable hors connexion.",
+          "other": "Jet Invaders est un jeu Android. Ouvre ce lien sur un téléphone Android pour relever le défi."
+        },
+        "es": {
+          "title": "Te han lanzado un desafío",
+          "score": "Puntuación a batir",
+          "wave": "Oleada",
+          "play": "Aceptar el desafío",
+          "how": "Se abre en Jet Invaders, con las mismas oleadas que tu rival. ¿Aún no lo tienes? Se abrirá Google Play y el desafío te esperará al iniciar el juego. Gratis y sin conexión.",
+          "other": "Jet Invaders es un juego para Android. Abre este enlace en un teléfono Android para aceptar el desafío."
+        },
+        "pt": {
+          "title": "Você foi desafiado",
+          "score": "Pontuação a bater",
+          "wave": "Onda",
+          "play": "Aceitar o desafio",
+          "how": "Abre no Jet Invaders, com as mesmas ondas do seu amigo. Ainda não tem o jogo? O Google Play abre, e o desafio estará esperando quando você iniciar o jogo. Grátis e funciona offline.",
+          "other": "Jet Invaders é um jogo para Android. Abra este link em um celular Android para aceitar o desafio."
+        },
+        "it": {
+          "title": "Ti hanno lanciato una sfida",
+          "score": "Punteggio da battere",
+          "wave": "Ondata",
+          "play": "Accetta la sfida",
+          "how": "Si apre in Jet Invaders, con le stesse ondate del tuo avversario. Non hai ancora il gioco? Si apre Google Play e la sfida ti aspetta al primo avvio. Gratis e funziona offline.",
+          "other": "Jet Invaders è un gioco per Android. Apri questo link su un telefono Android per accettare la sfida."
+        },
+        "pl": {
+          "title": "Masz wyzwanie od znajomego",
+          "score": "Wynik do pobicia",
+          "wave": "Fala",
+          "play": "Przyjmij wyzwanie",
+          "how": "Otwiera się w Jet Invaders, z tymi samymi falami, które miał znajomy. Nie masz jeszcze gry? Otworzy się Google Play, a wyzwanie będzie czekać po uruchomieniu gry. Za darmo i bez internetu.",
+          "other": "Jet Invaders to gra na Androida. Otwórz ten link na telefonie z Androidem, aby przyjąć wyzwanie."
+        },
+        "tr": {
+          "title": "Bir arkadaşın sana meydan okuyor",
+          "score": "Geçilecek skor",
+          "wave": "Dalga",
+          "play": "Meydan okumayı kabul et",
+          "how": "Jet Invaders'ta, arkadaşının uçtuğu dalgalarla açılır. Oyun sende yok mu? Google Play açılır ve oyunu başlattığında meydan okuma seni bekler. Ücretsiz ve çevrimdışı çalışır.",
+          "other": "Jet Invaders bir Android oyunudur. Meydan okumayı kabul etmek için bu bağlantıyı bir Android telefonda aç."
+        },
+        "ru": {
+          "title": "Друг бросает вам вызов",
+          "score": "Нужно побить",
+          "wave": "Волна",
+          "play": "Принять вызов",
+          "how": "Откроется в Jet Invaders, с теми же волнами, что были у друга. Ещё нет игры? Откроется Google Play, а вызов будет ждать вас при запуске игры. Бесплатно и без интернета.",
+          "other": "Jet Invaders — игра для Android. Откройте эту ссылку на телефоне с Android, чтобы принять вызов."
+        },
+        "id": {
+          "title": "Temanmu menantangmu",
+          "score": "Skor untuk dikalahkan",
+          "wave": "Gelombang",
+          "play": "Terima tantangan",
+          "how": "Terbuka di Jet Invaders, dengan gelombang yang sama seperti temanmu. Belum punya gamenya? Google Play akan terbuka, dan tantangannya menunggu saat kamu memulai game. Gratis dan bisa dimainkan offline.",
+          "other": "Jet Invaders adalah game Android. Buka tautan ini di ponsel Android untuk menerima tantangan."
+        }
+      };
+      // The jets as the game names them (scripts/plane_data.gd in Game).
+      var JETS = {
+        su27: "Su-27", f16: "F-16", ef2000: "EF-2000", rfal: "RFAL", f35: "F-35",
+        su57: "Su-57", f22: "F-22", j36: "J-36", stealth_bomber: "B-2", sr71: "SR-71"
+      };
+      function pickLanguage() {
+        var wanted = navigator.languages || [navigator.language || "en"];
+        for (var i = 0; i < wanted.length; i++) {
+          var base = String(wanted[i]).toLowerCase().split("-")[0];
+          if (base === "in") base = "id";
+          if (Object.prototype.hasOwnProperty.call(STRINGS, base)) return base;
+        }
+        return "en";
+      }
+      (function () {
+        var PACKAGE = "com.driftspark.labs.jetinvaders";
+        var lang = pickLanguage();
+        var L = STRINGS[lang];
+        document.documentElement.lang = lang;
+        document.title = L.title + " - Jet Invaders";
+        document.getElementById("title").textContent = L.title;
+        document.getElementById("label").textContent = L.score;
+        document.getElementById("play").textContent = L.play;
+        document.getElementById("how").textContent = L.how;
+        document.getElementById("other").textContent = L.other;
+
+        // Keep in step with scripts/share/challenge.gd in Game: the same
+        // parameters (w the waves, s the score, g the wave reached, p the jet)
+        // and the same limits.
+        var params = new URLSearchParams(location.search);
+        function number(key, most) {
+          var text = params.get(key) || "";
+          var n = /^[0-9]{1,10}$/.test(text) ? parseInt(text, 10) : 0;
+          return n > 0 && n <= most ? n : 0;
+        }
+        var w = number("w", 4294967295), s = number("s", 99999999), g = number("g", 999);
+        var p = params.get("p") || "";
+        if (!Object.prototype.hasOwnProperty.call(JETS, p)) p = "";
+        var query = w && s && g ? "w=" + w + "&s=" + s + "&g=" + g + (p ? "&p=" + p : "") : "";
+        if (query) {
+          document.getElementById("score").textContent = s.toLocaleString(lang);
+          document.getElementById("facts").textContent = L.wave + " " + g + (p ? " \u00b7 " + JETS[p] : "");
+          document.getElementById("run").hidden = false;
+        }
+
+        // Play hands the referrer to the game on its first launch, which is how
+        // a fresh install opens on this challenge. The utm keys say in Play
+        // Console's acquisition reports where the install came from.
+        var referrer = (query ? query + "&" : "") +
+          "utm_source=challenge&utm_medium=share&utm_campaign=jetinvaders_challenge";
+        var store = "https://play.google.com/store/apps/details?id=" + PACKAGE +
+          "&referrer=" + encodeURIComponent(referrer);
+        var play = document.getElementById("play");
+        if (!/Android/i.test(navigator.userAgent)) {
+          play.href = store;
+          document.getElementById("other").hidden = false;
+          return;
+        }
+        // Chrome's intent:// form: opens the game when it is installed, and
+        // otherwise goes to browser_fallback_url, the store page. The game's own
+        // scheme, so it does not depend on App Links verification.
+        play.href = "intent://open/j" + (query ? "?" + query : "") +
+          "#Intent;scheme=jetinvaders;package=" + PACKAGE +
+          ";S.browser_fallback_url=" + encodeURIComponent(store) + ";end";
+      })();
+    </script>
+  </body>
+</html>
