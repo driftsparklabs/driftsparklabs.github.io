@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Jet Invaders: Plane Shooter — Offline Jet Shooting Game for Android</title>
+    <meta name="description" content="An arcade plane shooter for Android with modern fighter jets. Ten giant bosses, ten jets with their own weapons, radar locks, missiles and flares. Plays offline with one thumb, no account." />
+    <link rel="icon" type="image/png" href="img/favicon.png" />
+    <link rel="apple-touch-icon" href="img/icon.png" />
+    <link rel="canonical" href="https://driftsparklabs.github.io/jet-invaders/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Jet Invaders — modern fighter jets against warship bosses" />
+    <meta property="og:description" content="An arcade plane shooter for Android: ten bosses, ten jets, radar locks, missiles and flares. Offline, with one thumb." />
+    <meta property="og:url" content="https://driftsparklabs.github.io/jet-invaders/" />
+    <meta property="og:image" content="https://driftsparklabs.github.io/jet-invaders/img/cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Jet Invaders: Plane Shooter",
+      "image": "https://driftsparklabs.github.io/jet-invaders/img/icon.png",
+      "operatingSystem": "ANDROID",
+      "applicationCategory": "GameApplication",
+      "description": "An arcade plane shooting game with modern fighter jets. Shoot down waves of drones and enemy fighters and take on a giant boss every fourth wave. Plays offline.",
+      "url": "https://driftsparklabs.github.io/jet-invaders/",
+      "installUrl": "https://play.google.com/store/apps/details?id=com.driftspark.labs.jetinvaders",
+      "author": { "@type": "Organization", "name": "Driftspark Labs", "url": "https://driftsparklabs.github.io/" },
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
+    }
+    </script>
+
+    <style>
+      /* The look of the game and of its challenge page (/j), dark in both themes. */
+      @font-face { font-family: "Chakra Petch"; font-weight: 700; src: url("../j/font.woff2") format("woff2"); font-display: swap; }
+      :root {
+        color-scheme: dark;
+        --bg: #050a12;
+        --panel: #0d1520;
+        --line: #2f5b7a;
+        --text: #edfaff;
+        --muted: #a3bacd;
+        --blue: #99d9ff;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        line-height: 1.6;
+        color: var(--text);
+        background: var(--bg);
+      }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 40px 24px 56px; }
+      .crumb { font-size: 0.9rem; margin: 0 0 24px; color: var(--muted); }
+      .cover { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line); }
+      .hero { margin: 32px 0 56px; }
+      .app-id { display: flex; align-items: center; gap: 14px; margin: 0 0 16px; }
+      .app-id img { width: 72px; height: 72px; border-radius: 16px; }
+      .app-id span { font-size: 1.3rem; font-weight: 700; }
+      h1, h2 { font-family: "Chakra Petch", "Segoe UI", Roboto, sans-serif; font-weight: 700; }
+      h1 { font-size: 2.4rem; line-height: 1.15; margin: 0 0 12px; }
+      h2 { font-size: 1.5rem; margin: 56px 0 16px; }
+      .pitch { font-size: 1.2rem; color: var(--muted); margin: 0 0 24px; max-width: 640px; }
+      .store-badge { display: inline-block; }
+      .store-badge img { height: 64px; display: block; }
+      .store-note { font-size: 0.9rem; color: var(--muted); margin: 8px 0 0; }
+
+      .shots {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 24px;
+        padding: 0;
+        margin: 0;
+        list-style: none;
+      }
+      .shots figure { margin: 0; text-align: center; }
+      .shots img { display: block; width: 100%; max-width: 270px; height: auto; margin: 0 auto; border-radius: 16px; border: 1px solid var(--line); }
+      .shots figcaption { font-size: 0.95rem; color: var(--muted); margin-top: 10px; }
+
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 16px;
+        padding: 0;
+        margin: 0;
+        list-style: none;
+      }
+      .cards li { border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; background: var(--panel); }
+      .cards b { display: block; margin-bottom: 4px; color: var(--blue); }
+      .cards p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+      .after { color: var(--muted); margin: 16px 0 0; }
+
+      .cta { margin-top: 56px; text-align: center; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); padding: 40px 24px; }
+      .cta h2 { margin-top: 0; }
+      .cta p { color: var(--muted); max-width: 480px; margin: 8px auto 24px; }
+
+      a { color: var(--blue); text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      footer { margin-top: 56px; color: var(--muted); font-size: 0.9rem; }
+      footer a { text-decoration: underline; }
+      @media (max-width: 480px) { h1 { font-size: 1.9rem; } }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <p class="crumb"><a href="../">Driftspark Labs</a> / Jet Invaders</p>
+
+      <img class="cover" src="img/cover.jpg" width="1024" height="500"
+           alt="Jet Invaders: five scenes from the game side by side, each with a different fighter jet in action" />
+
+      <header class="hero">
+        <div class="app-id">
+          <img src="img/icon.png" width="256" height="256" alt="Jet Invaders app icon" />
+          <span>Jet Invaders</span>
+        </div>
+        <h1>Modern fighter jets against giant bosses</h1>
+        <p class="pitch">
+          Jet Invaders is an arcade plane shooter for Android. Drag your jet
+          across the sky, shoot down waves of drones and enemy fighters, and
+          face a giant boss every fourth wave. It plays offline, with one thumb.
+        </p>
+        <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.driftspark.labs.jetinvaders&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dsite%26utm_campaign%3Djet_invaders_page">
+          <img alt="Get it on Google Play" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" />
+        </a>
+        <p class="store-note">Free, with ads and in-app purchases · Offline · No account</p>
+      </header>
+
+      <h2>In the air</h2>
+      <ul class="shots">
+        <li><figure>
+          <img loading="lazy" src="img/carrier.jpg" width="540" height="960" alt="A jet attacks an aircraft carrier seen from above, with an explosion on its deck" />
+          <figcaption>Aircraft carrier: hit its jets before they take off</figcaption>
+        </figure></li>
+        <li><figure>
+          <img loading="lazy" src="img/radar-lock.jpg" width="540" height="960" alt="A red radar cone from an enemy vehicle locks on to the player's jet above a snowy landscape" />
+          <figcaption>Radar lock: get out of the cone or drop flares</figcaption>
+        </figure></li>
+        <li><figure>
+          <img loading="lazy" src="img/train.jpg" width="540" height="960" alt="An armored train firing in several directions while it crosses the desert" />
+          <figcaption>Armored train: a rolling fortress in the desert</figcaption>
+        </figure></li>
+        <li><figure>
+          <img loading="lazy" src="img/submarine.jpg" width="540" height="960" alt="A stealth bomber fights a submarine that has surfaced with open missile hatches" />
+          <figcaption>Submarine: strike while its hatches are open</figcaption>
+        </figure></li>
+        <li><figure>
+          <img loading="lazy" src="img/cruiser.jpg" width="540" height="960" alt="A jet with two escort drones attacks a burning missile cruiser" />
+          <figcaption>Missile cruiser: take out its radar and guns</figcaption>
+        </figure></li>
+        <li><figure>
+          <img loading="lazy" src="img/hangar.jpg" width="540" height="960" alt="The hangar with an F-22 and its ratings for speed, agility, armor, firepower and stealth" />
+          <figcaption>The hangar: pick your jet and upgrade it</figcaption>
+        </figure></li>
+      </ul>
+
+      <h2>What you fly into</h2>
+      <ul class="cards">
+        <li><b>Ten bosses, ten different fights</b><p>Knock out a battleship turret by turret, or wait for a submarine to open its hatches. Beat all ten and they return with an escort.</p></li>
+        <li><b>Ten jets, each with its own weapons</b><p>From the Su-27 with twin guns to the SR-71, which is unarmed, the fastest of all, and flies with two armed drones.</p></li>
+        <li><b>Radar locks, missiles and flares</b><p>Fly out of the cone, break the lock with flares, or hide inside a cloud. A missile you only dodge turns around and comes back.</p></li>
+        <li><b>Over 30 types of enemies</b><p>Drone swarms, jets that dive in pairs, bombers with carpets of bombs, gunboats at sea and missile launchers on the ground.</p></li>
+        <li><b>Sea, desert and ice</b><p>The fight moves over open sea and across the coast, and you catch what falls: repairs, shields, missiles and better weapons.</p></li>
+        <li><b>A reason to come back</b><p>Three new missions a day, twelve medals in bronze, silver and gold, and a daily supply drop.</p></li>
+      </ul>
+
+      <h2>Challenge a friend</h2>
+      <p class="after">
+        Share your score after a run and your friend gets a link to the same
+        waves, with your score to beat. If they have the game, the challenge
+        opens in it. If not, it is waiting when they start the game for the
+        first time after installing it from Google Play.
+      </p>
+
+      <h2>How to play</h2>
+      <p class="after">
+        Put a finger on the screen and drag. Your jet follows and fires by
+        itself. Tap with a second finger to drop flares, or double-tap if you
+        play with one thumb. A short training flight shows you the rest.
+      </p>
+
+      <div class="cta">
+        <h2>Ready for takeoff?</h2>
+        <p>Runs are short, so there is always time for one more.</p>
+        <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.driftspark.labs.jetinvaders&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dsite%26utm_campaign%3Djet_invaders_page">
+          <img alt="Get it on Google Play" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" />
+        </a>
+      </div>
+
+      <footer>
+        <p>
+          &copy; Driftspark Labs ·
+          <a href="mailto:driftspark.labs.app@gmail.com">Support &amp; feedback</a> ·
+          <a href="https://driftsparklabs.github.io/driftspark-legal/jet-invaders-privacy.html">Privacy policy</a>
+        </p>
+        <p>Google Play and the Google Play logo are trademarks of Google LLC.</p>
+      </footer>
+    </main>
+  </body>
+</html>
